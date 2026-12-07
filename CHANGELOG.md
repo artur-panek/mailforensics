@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- preserve whole milliseconds in latency spans and total observed duration without floating-point rounding loss.
+
 ## 0.5.4 - 2026-11-10
 
 - preserve envelope recipients from Rspamd's default `rcpts` log field so recipient queries can find filter evidence, including multi-recipient rejections.
