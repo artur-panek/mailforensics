@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from datetime import timedelta
+
 from .model import Event, LatencySpan, Trace
 
 
@@ -14,7 +16,7 @@ def latency_spans(trace: Trace) -> list[LatencySpan]:
     for previous, current in zip(events, events[1:], strict=False):
         milliseconds = max(
             0,
-            int((current.timestamp - previous.timestamp).total_seconds() * 1000),
+            (current.timestamp - previous.timestamp) // timedelta(milliseconds=1),
         )
         spans.append(
             LatencySpan(
@@ -35,5 +37,5 @@ def total_observed_ms(trace: Trace) -> int:
     events = sorted(trace.events, key=lambda event: event.timestamp)
     return max(
         0,
-        int((events[-1].timestamp - events[0].timestamp).total_seconds() * 1000),
+        (events[-1].timestamp - events[0].timestamp) // timedelta(milliseconds=1),
     )
