@@ -39,6 +39,9 @@ For message, queue, and correlation-ID queries, delivery results are tracked sep
 
 JSON reports include the selected `recipient` (or `null`) and `recipient_results`, with each recipient's latest delivery and current queue evidence. The original events remain in `events`.
 
+Events are ordered by timestamp. When timestamps are equal, the supplied event
+order is preserved; no finer timestamp is inferred.
+
 ## Evidence boundaries
 
 An assessment describes the last confirmed stage in the supplied evidence. It does not claim that an absent event proves a component failed.
