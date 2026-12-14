@@ -149,7 +149,11 @@ def find_trace(
                 "queue reuse cannot be resolved safely; narrow the supplied logs"
             )
 
-    trace_events = sorted((events[index] for index in selected), key=lambda event: event.timestamp)
+    # Keep input order for timestamp ties instead of the index set's iteration order.
+    trace_events = sorted(
+        (event for index, event in enumerate(events) if index in selected),
+        key=lambda event: event.timestamp,
+    )
     queue_ids = {value for kind, _, value in known if kind == "queue"}
     message_ids = {value for kind, _, value in known if kind == "message"}
     correlation_ids = {value for kind, _, value in known if kind == "correlation"}
