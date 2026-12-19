@@ -15,12 +15,12 @@ __all__ = ["find_trace", "parse_postfix"]
 CLASSIC_SYSLOG_RE = re.compile(
     r"^(?P<month>[A-Z][a-z]{2})\s+(?P<day>\d{1,2})\s+"
     r"(?P<time>\d{2}:\d{2}:\d{2})\s+(?P<host>\S+)\s+"
-    r"(?P<process>postfix/[A-Za-z0-9_-]+)\[(?P<pid>\d+)\]:\s+(?P<body>.*)$"
+    r"(?P<process>postfix/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+)\[(?P<pid>\d+)\]:\s+(?P<body>.*)$"
 )
 ISO_SYSLOG_RE = re.compile(
     r"^(?P<timestamp>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?"
     r"(?:Z|[+-]\d{2}:?\d{2})?)\s+(?P<host>\S+)\s+"
-    r"(?P<process>postfix/[A-Za-z0-9_-]+)\[(?P<pid>\d+)\]:\s+(?P<body>.*)$"
+    r"(?P<process>postfix/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+)\[(?P<pid>\d+)\]:\s+(?P<body>.*)$"
 )
 QUEUE_RE = re.compile(r"^(?P<queue>[A-Za-z0-9]+|NOQUEUE):\s+(?P<detail>.*)$")
 MESSAGE_ID_RE = re.compile(r"message-id=<(?P<value>[^>]+)>", re.IGNORECASE)
@@ -105,7 +105,7 @@ def parse_postfix(lines: Iterable[str], *, year: int | None = None) -> list[Even
         raw_queue_id = queue_match.group("queue")
         queue_id = None if raw_queue_id == "NOQUEUE" else normalize_queue_id(raw_queue_id)
         detail = queue_match.group("detail")
-        component = data["process"].split("/", 1)[1]
+        component = data["process"].rsplit("/", 1)[1]
         details: dict[str, str] = {}
 
         extractors = {
