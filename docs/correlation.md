@@ -41,6 +41,13 @@ JSON reports include the selected `recipient` (or `null`) and `recipient_results
 
 ## Evidence boundaries
 
+Postfix service-specific log tags such as `postfix/submission/smtpd` and
+`postfix/smtps/smtpd` are supported in classic, ISO-timestamped and RFC 5424 logs.
+These come from [Postfix's documented `syslog_name` overrides](https://www.postfix.org/BUILTIN_FILTER_README.html).
+The final daemon name (`smtpd` in these examples) determines the event component;
+the complete original tag remains in the raw log line. The service prefix is not
+used to distinguish queue identities or infer delivery.
+
 An assessment describes the last confirmed stage in the supplied evidence. It does not claim that an absent event proves a component failed.
 
 For example:
