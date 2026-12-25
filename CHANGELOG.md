@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- include Postfix template instances in the default journal filters while preserving explicit `--unit` selection.
+
 ## 0.5.4 - 2026-11-10
 
 - preserve envelope recipients from Rspamd's default `rcpts` log field so recipient queries can find filter evidence, including multi-recipient rejections.

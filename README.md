@@ -133,6 +133,15 @@ A single run can combine multiple sources:
 - structured JSONL application or gateway events;
 - external parser plugins.
 
+### Journal units
+
+With `--journal`, the default unit filters are `postfix`, `postfix@*.service`
+and `rspamd`. This includes template instances shipped by
+[Debian's Postfix package](https://packages.debian.org/trixie/amd64/postfix/filelist).
+Pass one or more `--unit` options to replace those defaults, for example
+`--unit postfix@outbound.service` to inspect one instance. Journal access still
+depends on the current user's permissions.
+
 ### Live queue state
 
 ```bash
