@@ -18,7 +18,7 @@ def read_journal(
         raise JournalError("journalctl not found")
 
     command = ["journalctl", "--no-pager", "-o", "short-iso-precise"]
-    for unit in units or ["postfix", "rspamd"]:
+    for unit in units or ["postfix", "postfix@*.service", "rspamd"]:
         command.extend(["-u", unit])
     if since:
         command.extend(["--since", since])
